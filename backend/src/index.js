@@ -1,5 +1,4 @@
-// require('dotenv').config();
-
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
@@ -32,9 +31,18 @@ app.get("/api/v1/users", (req, res) => {
 
 
 app.use("/api/v1/users", userRoutes);
-app.set("mongo_user");
-const connectiondb = await mongoose.connect(
-  "mongodb+srv://malviyasourabh124_db_user:7lO2YXo50SeWKXGN@zoom.scv1dkl.mongodb.net/?appName=Zoom",
-);
-console.log(`MONGO connected to HOST ${connectiondb.connection.host}`);
+
+const mongoUrl = process.env.MONGO_URL;
+if (!mongoUrl) {
+  throw new Error("MONGO_URL is not set. Add it to backend/.env.");
+}
+
+try {
+  const connectiondb = await mongoose.connect(mongoUrl);
+  console.log(`MONGO connected to HOST ${connectiondb.connection.host}`);
+} catch (error) {
+  console.error("MongoDB connection failed:", error.message);
+  process.exit(1);
+}
+
 server.listen(PORT, () => console.log(`Server running on port ${PORT}`));

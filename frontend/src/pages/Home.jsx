@@ -24,12 +24,12 @@ function HomeComponent() {
 
             <div className="navBar">
 
-                <div style={{ display: "flex", alignItems: "center" }}>
+                <div className="homeBrand">
 
-                    <h2>Apna Video Call</h2>
+                    <h2>Connectify</h2>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center" }}>
+                <div className="homeNavActions">
                     <IconButton onClick={
                         () => {
                             navigate("/history")
@@ -54,9 +54,11 @@ function HomeComponent() {
             <div className="meetContainer">
                 <div className="leftPanel">
                     <div>
-                        <h2>Providing Quality Video Call Just Like Quality Education</h2>
+                        <p className="homeEyebrow">Start or join a meeting</p>
+                        <h2>Bring every conversation into focus</h2>
+                        <p className="homeSubtext">Enter a meeting code and jump into a clear, reliable Connectify room in seconds.</p>
 
-                        <div style={{ display: 'flex', gap: "10px" }}>
+                        <div className="meetingJoinForm">
 
                             <TextField onChange={e => setMeetingCode(e.target.value)} id="outlined-basic" label="Meeting Code" variant="outlined" />
                             <Button onClick={handleJoinVideoCall} variant='contained'>Join</Button>
@@ -65,7 +67,7 @@ function HomeComponent() {
                     </div>
                 </div>
                 <div className='rightPanel'>
-                    <img srcSet='/logo3.png' alt="" />
+                    <img src='/mobile.png' alt="" />
                 </div>
             </div>
         </>

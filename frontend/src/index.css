@@ -1,4 +1,6 @@
-*{
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; scroll-behavior: smooth; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button, input, textarea { font: inherit; }
+::selection { color: #fff; background: #0e71eb; }
+:focus-visible { outline: 3px solid rgba(14, 113, 235, .35); outline-offset: 2px; }

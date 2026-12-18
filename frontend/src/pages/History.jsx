@@ -42,25 +42,29 @@ export default function History() {
     }
 
     return (
-        <div>
+        <div className="historyPage">
 
-            <IconButton onClick={() => {
-                routeTo("/home")
-            }}>
-                <HomeIcon />
-            </IconButton >
-            {
-                (meetings.length !== 0) ? meetings.map((e, i) => {
-                    return (
+            <div className="historyHeader">
+                <IconButton onClick={() => {
+                    routeTo("/home")
+                }}>
+                    <HomeIcon />
+                </IconButton >
+                <div>
+                    <p className="homeEyebrow">Connectify history</p>
+                    <h1>Recent meetings</h1>
+                </div>
+            </div>
+            <div className="historyGrid">
+                {
+                    (meetings.length !== 0) ? meetings.map((e, i) => {
+                        return (
 
-                        <>
-
-
-                            <Card key={i} variant="outlined">
+                            <Card key={i} variant="outlined" className="historyCard">
 
 
                                 <CardContent>
-                                    <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
+                                    <Typography sx={{ fontSize: 14, fontWeight: 700 }} color="text.secondary" gutterBottom>
                                         Code: {e.meetingCode}
                                     </Typography>
 
@@ -73,12 +77,11 @@ export default function History() {
 
                             </Card>
 
+                        )
+                    }) : <p className="emptyHistory">No meetings yet.</p>
 
-                        </>
-                    )
-                }) : <></>
-
-            }
+                }
+            </div>
 
         </div>
     )

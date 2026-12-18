@@ -9,7 +9,7 @@ export default function LandingPage() {
         <div className='landingPageContainer'>
             <nav>
                 <div className='navHeader'>
-                    <h2>Apna Video Call</h2>
+                    <h2>Connectify</h2>
                 </div>
                 <div className='navlist'>
                     <p onClick={() => {
@@ -30,15 +30,21 @@ export default function LandingPage() {
 
 
             <div className="landingMainContainer">
-                <div>
-                    <h1><span style={{ color: "#FF9839" }}>Connect</span> with your loved Ones</h1>
+                <div className="landingHeroContent">
+                    <p className="heroEyebrow">Modern video meetings for everyone</p>
+                    <h1><span>Connect</span> faster with the people who matter</h1>
 
-                    <p>Cover a distance by Apna Video Call</p>
+                    <p>Connectify makes every meeting feel simple, clear, and close.</p>
+                    <div className="heroHighlights">
+                        <span>HD calls</span>
+                        <span>Fast joining</span>
+                        <span>Guest access</span>
+                    </div>
                     <div role='button'>
                         <Link to={"/auth"}>Get Started</Link>
                     </div>
                 </div>
-                <div>
+                <div className="landingHeroVisual">
 
                     <img src="/mobile.png" alt="" />
 

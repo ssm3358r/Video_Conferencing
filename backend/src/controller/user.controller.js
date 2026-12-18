@@ -11,7 +11,7 @@ const login =async (req,res)=>{
     const {username,password}=req.body;
 
     if(!username || !password){
-        return res.status().message("Username and passwords are required ")
+        return res.status(httpStatus.BAD_REQUEST).json({message:"Username and password are required"});
     }
 
     try{
@@ -28,6 +28,8 @@ const login =async (req,res)=>{
             await user.save();
             return res.status(httpStatus.OK).json({token:token});
         }
+
+        return res.status(httpStatus.UNAUTHORIZED).json({message:"Invalid username or password"});
     }
     catch(err){
         return res.status(500).json({message:`Something went wrong ${err}`});
@@ -37,6 +39,10 @@ const login =async (req,res)=>{
 
 const register=async (req,res)=>{
     const {name,username,password} =req.body;
+
+    if(!name || !username || !password){
+        return res.status(httpStatus.BAD_REQUEST).json({message:"Name, username, and password are required"});
+    }
 
     try{
         const existingUser=await User.findOne({username});
@@ -59,7 +65,7 @@ const register=async (req,res)=>{
         
     }
     catch(e){
-        res.json({message:`Something went wrong ${e}`});
+        res.status(httpStatus.INTERNAL_SERVER_ERROR).json({message:"Unable to register right now"});
     }
 }
 const getUserHistory = async (req, res) => {

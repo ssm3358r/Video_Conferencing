@@ -15,7 +15,22 @@ import { Snackbar } from '@mui/material';
 
 // TODO remove, this demo shouldn't need to reset the theme.
 
-const defaultTheme = createTheme();
+const defaultTheme = createTheme({
+    palette: {
+        primary: {
+            main: '#00a99d',
+        },
+        secondary: {
+            main: '#ff6b4a',
+        },
+    },
+    typography: {
+        fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    },
+    shape: {
+        borderRadius: 14,
+    },
+});
 
 export default function Authentication() {
 
@@ -38,13 +53,12 @@ const [message, setMessage] = React.useState("");
 
     let handleAuth = async () => {
         try {
+            setError("");
             if (formState === 0) {
-
-                let result = await handleLogin(username, password)
+                await handleLogin(username, password)
             }
             if (formState === 1) {
-                let result = await handleRegister(name, username, password);
-                console.log(result);
+                const result = await handleRegister(name, username, password);
                 setUsername("");
                 setMessage(result);
                 setOpen(true);
@@ -53,10 +67,8 @@ const [message, setMessage] = React.useState("");
                 setPassword("")
             }
         } catch (err) {
-
             console.log(err);
-            let message = (err.response.data.message);
-            setError(message);
+            setError(err.response?.data?.message || "Unable to connect to the server. Please try again.");
         }
     }
 
@@ -64,36 +76,46 @@ const [message, setMessage] = React.useState("");
     return (
         <ThemeProvider theme={defaultTheme}>
 
-            <Grid container component="main" sx={{ height: '100vh' }}>
+            <Grid container component="main" className="authPage" sx={{ minHeight: '100vh' }}>
                 <CssBaseline />
                 <Grid
-                    size={{ xs: 0, sm: 0, md: 8 }}
+                    size={{ xs: 12, md: 8 }}
+                    className="authHeroPanel"
                     sx={{
-                        backgroundImage: `url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80")`,
+                        backgroundImage: `linear-gradient(135deg, rgba(7, 29, 43, 0.92), rgba(0, 169, 157, 0.68)), url("/background.png")`,
                         backgroundRepeat: 'no-repeat',
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                     }}
-                />
-                <Grid size={{ xs: 12, sm: 12, md: 4 }}
-                component={Paper}
-                elevation={6}
-                square>
+                >
+                    <Box className="authHeroContent">
+                        <p className="heroEyebrow">Connectify</p>
+                        <h1>Meet clearly, wherever your people are.</h1>
+                        <p>Sign in to start secure rooms, rejoin recent calls, and keep every conversation moving.</p>
+                    </Box>
+                </Grid>
+                <Grid
+                    size={{ xs: 12, md: 4 }}
+                    component={Paper}
+                    elevation={0}
+                    className="authFormPanel"
+                    square>
 
                     <Box
+                        className="authCard"
                         sx={{
-                            my: 8,
-                            mx: 4,
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
                         }}
                     >
-                        <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
+                        <Avatar sx={{ m: 1, bgcolor: 'secondary.main', width: 52, height: 52 }}>
                             <LockOutlinedIcon />
                         </Avatar>
+                        <h2>{formState === 0 ? "Welcome back" : "Create your account"}</h2>
+                        <p className="authSubtext">{formState === 0 ? "Log in to continue to Connectify." : "Join Connectify and start your first meeting."}</p>
 
-                        <div>
+                        <div className="authTabs">
                             <Button variant={formState === 0 ? "contained" : ""} onClick={() => { setFormState(0) }}>
                                 Sign In
                             </Button>
@@ -102,7 +124,7 @@ const [message, setMessage] = React.useState("");
                             </Button>
                         </div>
 
-                        <Box component="form" noValidate sx={{ mt: 1 }}>
+                        <Box component="form" noValidate className="authForm" sx={{ mt: 1 }}>
                             {formState === 1 ? <TextField
                                 margin="normal"
                                 required
